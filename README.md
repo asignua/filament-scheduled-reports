@@ -127,13 +127,17 @@ Pauses: `owner_lost_access` (inactive, deleted, no panel, gate or page access), 
 - The unsubscribe and download links use `app.url` (or `->urlRoot('https://…')`); the request's Host is trusted only when it is one of the panel's configured domains.
 - Panel notifications about failures are sent only if the panel has database notifications; the mail always goes.
 
+## UUID / ULID keys
+
+A user model with `HasUuids` or `HasUlids` (or any string key) works exactly like one with integer keys: the report owner (`owner_id`) and the user recipients are stored as strings and looked up through the guard's own user provider. Nothing to configure, no migration to change; existing installs keep working as they are.
+
 ## Configuration
 
 `php artisan vendor:publish --tag=filament-scheduled-reports-config` — table names, schedule, attachment size, queue and connection, failure limit, history retention (`history_days`, pruned daily by `scheduled-reports:prune`), the «Run now» interval. Translations: `--tag=filament-scheduled-reports-translations`.
 
 ## Testing
 
-`vendor/bin/phpunit`. The race tests need real databases: `bash tests/Databases/run.sh` starts throwaway MariaDB 11.4 and PostgreSQL 16 containers and removes them. The workbench: `bash workbench/serve.sh` (seeded users in the script).
+`vendor/bin/phpunit`; `FILAMENT_SCHEDULED_REPORTS_TEST_USER_KEY=uuid vendor/bin/phpunit` runs the suite with UUID user keys. The race tests need real databases: `bash tests/Databases/run.sh` starts throwaway MariaDB 11.4 and PostgreSQL 16 containers and removes them. The workbench: `bash workbench/serve.sh` (seeded users in the script).
 
 ## Changelog
 

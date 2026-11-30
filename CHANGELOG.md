@@ -2,6 +2,10 @@
 
 All notable changes to `asignua/filament-scheduled-reports` are documented here.
 
+## v1.2.0 - 2026-11-30
+
+- UUID / ULID user keys: confirmed and covered. The owner and user recipients were already stored as strings and found through the guard's user provider; the suite now also runs with a UUID-keyed user model (`FILAMENT_SCHEDULED_REPORTS_TEST_USER_KEY=uuid`, an extra CI job), with focused tests for scheduling, delivery and unsubscribe. No code or schema change, nothing to do on upgrade.
+
 ## v1.1.0 - 2026-11-10
 
 - Requires Filament ^5.11.2; replaced deprecated Filament API calls: Requires Filament ^5.11.2; replaced deprecated Filament API in the workbench (BaseFilter::schema() → form()).
